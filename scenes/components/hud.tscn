@@ -1,0 +1,215 @@
+[gd_scene load_steps=2 format=3 uid="uid://n35i707q7ft"]
+
+[ext_resource type="Script" uid="uid://1rfs48khadk4" path="res://scripts/components/hud.gd" id="1_hud"]
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="RoundLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Round 1-1"
+
+[node name="ScoreLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Score: 0"
+
+[node name="TargetLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Target: 100"
+
+[node name="CoinsLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Coins: 0"
+
+[node name="ResourceBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 100.0
+grow_horizontal = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="HandsLabel" type="Label" parent="ResourceBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Hands: 3"
+
+[node name="DiscardsLabel" type="Label" parent="ResourceBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Discards: 2"
+
+[node name="RerollsLabel" type="Label" parent="ResourceBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Rerolls: 2"
+
+[node name="PreviewPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 150.0
+offset_right = 150.0
+offset_bottom = 280.0
+grow_horizontal = 2
+
+[node name="VBox" type="VBoxContainer" parent="PreviewPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HandNameLabel" type="Label" parent="PreviewPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "High Roll"
+horizontal_alignment = 1
+
+[node name="PreviewLabel" type="Label" parent="PreviewPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "(Sum - Min) × Mult"
+horizontal_alignment = 1
+
+[node name="ActionBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -80.0
+offset_right = 250.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="SortButton" type="Button" parent="ActionBar"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+text = "Sort"
+
+[node name="DiscardButton" type="Button" parent="ActionBar"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+text = "Discard"
+
+[node name="RerollButton" type="Button" parent="ActionBar"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+text = "Reroll"
+
+[node name="ScoreButton" type="Button" parent="ActionBar"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+text = "Score"
+
+[node name="BagButton" type="Button" parent="ActionBar"]
+layout_mode = 2
+text = "View Bag"
+
+[node name="MenuButton" type="Button" parent="ActionBar"]
+layout_mode = 2
+text = "Menu"
+
+[node name="InventoryPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -150.0
+offset_right = 160.0
+offset_bottom = 150.0
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="InventoryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="InventoryLabel" type="Label" parent="InventoryPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Artifacts (0)"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="InventoryPanel/VBox"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="InventoryPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="InventoryGrid" type="GridContainer" parent="InventoryPanel/VBox/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
+columns = 2
+
+[node name="ArtifactDetailPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="ArtifactDetailPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ArtifactDetailName" type="Label" parent="ArtifactDetailPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Artifact Name"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="ArtifactDetailPanel/VBox"]
+layout_mode = 2
+
+[node name="ArtifactDetailDesc" type="Label" parent="ArtifactDetailPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+text = "Artifact description goes here"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="CloseButton" type="Button" parent="ArtifactDetailPanel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Close"

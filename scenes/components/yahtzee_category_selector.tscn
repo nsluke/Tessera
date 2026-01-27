@@ -1,0 +1,85 @@
+[gd_scene load_steps=2 format=3 uid="uid://yahtzee_selector"]
+
+[ext_resource type="Script" path="res://scripts/components/yahtzee_category_selector.gd" id="1_selector"]
+
+[node name="YahtzeeCategorySelector" type="CanvasLayer"]
+layer = 10
+visible = false
+script = ExtResource("1_selector")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -280.0
+offset_right = 250.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Choose a Category"
+horizontal_alignment = 1
+
+[node name="HBox" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="UpperSection" type="VBoxContainer" parent="Panel/VBox/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Header" type="Label" parent="Panel/VBox/HBox/UpperSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Upper Section"
+horizontal_alignment = 1
+
+[node name="Categories" type="VBoxContainer" parent="Panel/VBox/HBox/UpperSection"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TotalLabel" type="Label" parent="Panel/VBox/HBox/UpperSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Upper Total: 0 / 88"
+horizontal_alignment = 1
+
+[node name="BonusLabel" type="Label" parent="Panel/VBox/HBox/UpperSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Need 88 more for +35 bonus"
+horizontal_alignment = 1
+
+[node name="LowerSection" type="VBoxContainer" parent="Panel/VBox/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Header" type="Label" parent="Panel/VBox/HBox/LowerSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Lower Section"
+horizontal_alignment = 1
+
+[node name="Categories" type="VBoxContainer" parent="Panel/VBox/HBox/LowerSection"]
+layout_mode = 2
+theme_override_constants/separation = 4

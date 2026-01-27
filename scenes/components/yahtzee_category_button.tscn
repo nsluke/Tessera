@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3 uid="uid://yahtzee_cat_btn"]
+
+[ext_resource type="Script" path="res://scripts/components/yahtzee_category_button.gd" id="1_catbtn"]
+
+[node name="YahtzeeCategoryButton" type="PanelContainer"]
+custom_minimum_size = Vector2(180, 40)
+script = ExtResource("1_catbtn")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NameLabel" type="Label" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Category Name"
+
+[node name="ScoreLabel" type="Label" parent="HBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(50, 0)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+mouse_filter = 1

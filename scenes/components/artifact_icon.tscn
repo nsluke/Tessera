@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://c2vpebpjvvsr1"]
+
+[ext_resource type="Script" uid="uid://bos6rane46qn0" path="res://scripts/components/artifact_icon.gd" id="1_icon"]
+
+[node name="ArtifactIcon" type="PanelContainer"]
+custom_minimum_size = Vector2(60, 70)
+script = ExtResource("1_icon")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="IconLabel" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "P"
+horizontal_alignment = 1
+
+[node name="NameLabel" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Artifact"
+horizontal_alignment = 1
+text_overrun_behavior = 3

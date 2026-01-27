@@ -1,0 +1,100 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmnqq870s1ab7"]
+
+[ext_resource type="Script" uid="uid://cjnkhaatakfnh" path="res://scripts/components/scoring_display.gd" id="1_scoring"]
+
+[node name="ScoringDisplay" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_scoring")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -180.0
+offset_right = 200.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="HandNameLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+theme_override_font_sizes/font_size = 36
+text = "FULL HOUSE!"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Panel/VBox"]
+layout_mode = 2
+
+[node name="BreakdownContainer" type="VBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SumLabel" type="Label" parent="Panel/VBox/BreakdownContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Sum: 45"
+horizontal_alignment = 1
+
+[node name="LowestLabel" type="Label" parent="Panel/VBox/BreakdownContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 20
+text = "Lowest: 3"
+horizontal_alignment = 1
+
+[node name="BaseLabel" type="Label" parent="Panel/VBox/BreakdownContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Base: 45 - 3 = 42"
+horizontal_alignment = 1
+
+[node name="MultLabel" type="Label" parent="Panel/VBox/BreakdownContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Mult: 3 + 5 = 8"
+horizontal_alignment = 1
+
+[node name="BonusLabel" type="Label" parent="Panel/VBox/BreakdownContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 1, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+text = "(+5 from hand bonus)"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="Panel/VBox"]
+layout_mode = 2
+
+[node name="TotalLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.8, 1)
+theme_override_font_sizes/font_size = 32
+text = "42 x 8 = 336"
+horizontal_alignment = 1
+
+[node name="ScorePopup" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 50.0
+offset_right = 100.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 48
+text = "+336"
+horizontal_alignment = 1
+vertical_alignment = 1

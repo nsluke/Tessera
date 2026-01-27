@@ -1,0 +1,66 @@
+[gd_scene load_steps=2 format=3 uid="uid://cshop123456789"]
+
+[ext_resource type="Script" path="res://scripts/components/shop.gd" id="1_shop"]
+
+[node name="Shop" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_shop")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBox" type="VBoxContainer" parent="Panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleBar" type="HBoxContainer" parent="Panel/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="TitleLabel" type="Label" parent="Panel/MarginContainer/VBox/TitleBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "SHOP - Round 1-1"
+
+[node name="CoinsLabel" type="Label" parent="Panel/MarginContainer/VBox/TitleBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Coins: 0"
+horizontal_alignment = 2
+
+[node name="ItemsContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="DescriptionPanel" type="PanelContainer" parent="Panel/MarginContainer/VBox"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="DescriptionLabel" type="Label" parent="Panel/MarginContainer/VBox/DescriptionPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Click an item to see its description"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ContinueButton" type="Button" parent="Panel/MarginContainer/VBox"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "CONTINUE"

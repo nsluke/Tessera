@@ -1,50 +1,99 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT
+==================
+Version Change: 0.0.0 → 1.0.0 (MAJOR - initial ratification)
+
+Modified Principles: N/A (initial version)
+
+Added Sections:
+  - Core Principles (3 principles: Gameplay Discovery, Rapid Iteration, Playable Simplicity)
+  - Technical Constraints (GDScript, Godot 4.x, Seedable RNG)
+  - Development Workflow (Branch per feature, prototype-first)
+  - Governance
+
+Removed Sections: N/A (template placeholders replaced)
+
+Templates Requiring Updates:
+  ✅ plan-template.md - Constitution Check section will reference these principles
+  ✅ spec-template.md - No changes needed (already generic)
+  ✅ tasks-template.md - No changes needed (already generic)
+
+Follow-up TODOs: None
+-->
+
+# Tessera Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Gameplay Discovery First
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+The game design is exploratory. We do not have a finalized design—we are actively discovering what makes Tessera fun through building and playing.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+- Every feature MUST be evaluated by how it feels to play, not how elegant the code is
+- When in doubt, build a rough playable version and test it before debating design
+- Mechanics that don't feel good get cut or reworked, regardless of implementation effort
+- Player feedback (even from yourself playtesting) trumps theoretical game design
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**Rationale**: Tessera is a dice roguelike with unproven core mechanics. The "lowest die as multiplier" concept needs validation. We cannot design in a vacuum—we must play to learn.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. Rapid Iteration
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Ship rough demos fast. Refine only what proves worth keeping.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Working code that can be played beats polished code that can't
+- Prototype ugly, then clean up IF the mechanic survives playtesting
+- Features SHOULD be playable within a single work session when possible
+- Do not over-engineer systems for hypothetical future needs (YAGNI)
+- Commit frequently to preserve working states
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Rationale**: With loose game design, we need many iterations to find the fun. Speed of learning matters more than code quality at this stage.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### III. Playable Simplicity
+
+The game MUST always be in a playable state. Complexity is the enemy.
+
+- The main branch MUST always run and be playable
+- Prefer simple, direct solutions over architectural patterns
+- State machines are the primary tool for managing game flow—keep them readable
+- Avoid abstractions until they solve a real, present problem (not a future one)
+- When adding features, the question is: "Can I play this in 5 minutes?"
+
+**Rationale**: A playable game teaches us more than a well-architected non-game. Simplicity enables speed.
+
+## Technical Constraints
+
+These constraints are non-negotiable for the project:
+
+- **Engine**: Godot 4.x (stable releases only—no betas or RCs)
+- **Language**: GDScript exclusively (typed GDScript preferred for clarity)
+- **Randomness**: All RNG MUST use seedable `RandomNumberGenerator` instances to support future seeded runs and replay systems
+- **Resolution**: Target 1920x1080 (16:9), UI must remain functional
+- **Architecture**: Use SignalBus autoload for cross-component communication; GameManager state machine for game flow
+
+## Development Workflow
+
+- **Branching**: Use feature branches for non-trivial changes; merge to main when playable
+- **Prototyping**: Get it working first, make it good later (if it survives playtesting)
+- **Testing**: Manual playtesting is the primary validation method—no automated test suite required
+- **Commits**: Commit after reaching playable milestones; prefer small, working increments
+- **Documentation**: Keep spec files updated when mechanics change significantly; don't over-document exploratory work
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution guides all development decisions for Tessera. When in conflict:
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+1. **Playability** beats code quality
+2. **Speed of iteration** beats architectural purity
+3. **Proven fun** beats theoretical design
+
+**Amendment Process**:
+- Propose changes when the current principles actively hinder development
+- Document the problem the amendment solves
+- Update version number according to semantic versioning:
+  - MAJOR: Principle removed or fundamentally redefined
+  - MINOR: New principle added or significant expansion
+  - PATCH: Clarifications and wording improvements
+
+**Compliance**: All spec-kit artifacts (specs, plans, tasks) SHOULD align with these principles. Use the Constitution Check in `plan-template.md` to verify.
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-26 | **Last Amended**: 2026-01-26

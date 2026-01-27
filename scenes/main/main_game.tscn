@@ -1,0 +1,49 @@
+[gd_scene load_steps=11 format=3 uid="uid://d0qoqok0c7e3f"]
+
+[ext_resource type="Script" uid="uid://bfrt8n2cdxvk3" path="res://scripts/main/main_game.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://bfr546j622qag" path="res://scenes/components/tray.tscn" id="2_tray"]
+[ext_resource type="PackedScene" uid="uid://n35i707q7ft" path="res://scenes/components/hud.tscn" id="3_hud"]
+[ext_resource type="Script" uid="uid://djhgtnooqino8" path="res://scripts/managers/game_manager.gd" id="4_manager"]
+[ext_resource type="Script" uid="uid://ditohdur4pnu5" path="res://scripts/managers/artifact_manager.gd" id="5_artifact"]
+[ext_resource type="PackedScene" uid="uid://bgpk2tvlqqylg" path="res://scenes/components/shop.tscn" id="6_shop"]
+[ext_resource type="PackedScene" uid="uid://dmnqq870s1ab7" path="res://scenes/components/scoring_display.tscn" id="7_scoring"]
+[ext_resource type="PackedScene" uid="uid://0kk3nlpuaa55" path="res://scenes/components/screen_effects.tscn" id="8_effects"]
+[ext_resource type="PackedScene" uid="uid://dkiwnq8ggm785" path="res://scenes/components/bag_popup.tscn" id="9_bag"]
+[ext_resource type="PackedScene" path="res://scenes/components/yahtzee_category_selector.tscn" id="10_yahtzee"]
+
+[node name="MainGame" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.15, 0.15, 0.2, 1)
+
+[node name="TrayContainer" type="CenterContainer" parent="."]
+offset_top = 450.0
+offset_right = 1920.0
+offset_bottom = 630.0
+
+[node name="Tray" parent="TrayContainer" instance=ExtResource("2_tray")]
+layout_mode = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("3_hud")]
+
+[node name="Shop" parent="CanvasLayer" instance=ExtResource("6_shop")]
+
+[node name="ScoringDisplay" parent="CanvasLayer" instance=ExtResource("7_scoring")]
+
+[node name="BagPopup" parent="CanvasLayer" instance=ExtResource("9_bag")]
+
+[node name="ScreenEffects" parent="." instance=ExtResource("8_effects")]
+
+[node name="YahtzeeCategorySelector" parent="." instance=ExtResource("10_yahtzee")]
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("4_manager")
+
+[node name="ArtifactManager" type="Node" parent="."]
+script = ExtResource("5_artifact")
