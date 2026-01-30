@@ -1,9 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://vulcan_shop_scene"]
-
-[ext_resource type="Script" path="res://scripts/components/vulcan_shop.gd" id="1_script"]
+[gd_scene format=3 uid="uid://dhnre14r4dd1s"]
 
 [node name="VulcanShop" type="CanvasLayer"]
-script = ExtResource("1_script")
 
 [node name="Background" type="ColorRect" parent="."]
 anchors_preset = 15
@@ -11,7 +8,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.7)
+color = Color(0, 0, 0, 0.8)
 
 [node name="Panel" type="PanelContainer" parent="."]
 anchors_preset = 8
@@ -19,21 +16,21 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -250.0
-offset_top = -200.0
-offset_right = 250.0
-offset_bottom = 200.0
+offset_left = -350.0
+offset_top = -250.0
+offset_right = 350.0
+offset_bottom = 250.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBox" type="VBoxContainer" parent="Panel"]
 layout_mode = 2
-theme_override_constants/separation = 15
+theme_override_constants/separation = 12
 
 [node name="TitleLabel" type="Label" parent="Panel/VBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "🔥 Vulcan Shop"
+text = "Dice Workshop"
 horizontal_alignment = 1
 
 [node name="ResourcesLabel" type="Label" parent="Panel/VBox"]
@@ -42,15 +39,44 @@ theme_override_font_sizes/font_size = 18
 text = "⭐ 0  💎 0  🍃 0  🪙 0"
 horizontal_alignment = 1
 
-[node name="DiceLabel" type="Label" parent="Panel/VBox"]
+[node name="InstructionLabel" type="Label" parent="Panel/VBox"]
 layout_mode = 2
-text = "Select a die to upgrade:"
+theme_override_font_sizes/font_size = 14
+text = "Click a face to select it for upgrading"
 horizontal_alignment = 1
 
-[node name="DiceContainer" type="HBoxContainer" parent="Panel/VBox"]
+[node name="DiceScroll" type="ScrollContainer" parent="Panel/VBox"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 2
+
+[node name="DiceContainer" type="HBoxContainer" parent="Panel/VBox/DiceScroll"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="UpgradePanel" type="PanelContainer" parent="Panel/VBox"]
+visible = false
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel/VBox/UpgradePanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="InfoLabel" type="Label" parent="Panel/VBox/UpgradePanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Selected: Die 1, Face 1"
+horizontal_alignment = 1
+
+[node name="ChangeTypeContainer" type="HBoxContainer" parent="Panel/VBox/UpgradePanel/VBox"]
 layout_mode = 2
 alignment = 1
-theme_override_constants/separation = 15
+
+[node name="IncreaseValueButton" type="Button" parent="Panel/VBox/UpgradePanel/VBox"]
+layout_mode = 2
+text = "+1 Value"
 
 [node name="BuyDieButton" type="Button" parent="Panel/VBox"]
 layout_mode = 2
@@ -58,13 +84,4 @@ text = "Buy New Die (💎5 🍃5 🪙5)"
 
 [node name="CloseButton" type="Button" parent="Panel/VBox"]
 layout_mode = 2
-text = "Close Shop"
-
-[node name="UpgradePanelContainer" type="Control" parent="."]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
+text = "Close"

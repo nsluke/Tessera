@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 SignalBus="*res://scripts/globals/signal_bus.gd"
 GameConfig="*res://scripts/globals/game_config.gd"
+VulcanManager="*res://scripts/vulcan/vulcan_manager.gd"
 
 [display]
 

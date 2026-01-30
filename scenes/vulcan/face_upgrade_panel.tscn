@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://face_upgrade_panel_scene"]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://scripts/components/face_upgrade_panel.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/vulcan/face_upgrade_panel.gd" id="1_script"]
 
 [node name="FaceUpgradePanel" type="PanelContainer"]
 custom_minimum_size = Vector2(400, 350)
@@ -12,7 +12,7 @@ theme_override_constants/separation = 15
 
 [node name="TitleLabel" type="Label" parent="VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 10
 text = "Die 1 - Select a face to upgrade"
 horizontal_alignment = 1
 
@@ -44,7 +44,7 @@ theme_override_constants/separation = 10
 
 [node name="CostLabel" type="Label" parent="VBox/UpgradeOptions"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 
 [node name="CloseButton" type="Button" parent="VBox"]

@@ -98,7 +98,7 @@ func _on_bag_play_pressed(bag: BagData) -> void:
 	# Load appropriate game scene based on game mode
 	match bag.game_mode:
 		BagData.GameMode.VULCAN:
-			get_tree().change_scene_to_file("res://scenes/main/vulcan_game.tscn")
+			get_tree().change_scene_to_file("res://scenes/vulcan/vulcan_game.tscn")
 		_:
 			# Standard and Yahtzee both use main_game
 			get_tree().change_scene_to_file("res://scenes/main/main_game.tscn")

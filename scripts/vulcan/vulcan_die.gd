@@ -26,17 +26,15 @@ func setup(data: VulcanDieData, index: int) -> void:
 
 
 func show_face(face: DieFace) -> void:
+	## Display a face without animation (for state restoration)
 	current_face = face
 	_update_display()
 
 
-func roll(rng: RandomNumberGenerator) -> DieFace:
-	if not die_data:
-		return null
-
-	current_face = die_data.roll(rng)
+func show_face_with_animation(face: DieFace) -> void:
+	## Display a face with roll animation (called after VulcanManager rolls)
+	current_face = face
 	_play_roll_animation()
-	return current_face
 
 
 func _update_display() -> void:
@@ -57,15 +55,15 @@ func _update_background_color() -> void:
 	var color: Color
 	match current_face.resource_type:
 		BagData.ResourceType.PENTACLES:
-			color = Color(0.9, 0.8, 0.2, 0.3)  # Gold
+			color = Color(1.0, 0.85, 0.2, 0.4)  # Triforce gold
 		BagData.ResourceType.DIAMONDS:
-			color = Color(0.3, 0.7, 0.9, 0.3)  # Blue
+			color = Color(0.3, 0.5, 0.9, 0.4)   # Zora blue
 		BagData.ResourceType.LEAVES:
-			color = Color(0.3, 0.8, 0.3, 0.3)  # Green
+			color = Color(0.2, 0.7, 0.3, 0.4)   # Kokiri green
 		BagData.ResourceType.COINS:
-			color = Color(0.8, 0.5, 0.2, 0.3)  # Bronze
+			color = Color(0.85, 0.55, 0.25, 0.4) # Rupee orange
 		_:
-			color = Color(0.5, 0.5, 0.5, 0.3)  # Gray
+			color = Color(0.4, 0.4, 0.4, 0.4)  # Gray
 
 	var style := StyleBoxFlat.new()
 	style.bg_color = color

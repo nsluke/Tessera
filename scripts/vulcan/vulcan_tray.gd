@@ -1,10 +1,11 @@
 class_name VulcanTray
 extends HBoxContainer
-## Container for Vulcan dice - holds and displays 3 VulcanDie instances
+## Container for Vulcan dice - displays VulcanDie instances
+## This is a pure display component - it reacts to VulcanManager state changes.
 
 signal die_clicked(die: VulcanDie, index: int)
 
-const VULCAN_DIE_SCENE = preload("res://scenes/components/vulcan_die.tscn")
+const VULCAN_DIE_SCENE = preload("res://scenes/vulcan/vulcan_die.tscn")
 
 var dice_nodes: Array[VulcanDie] = []
 
@@ -15,6 +16,7 @@ func _ready() -> void:
 
 
 func setup(dice_data: Array[VulcanDieData]) -> void:
+	## Setup the tray with dice data (called when tray changes)
 	_clear_dice()
 
 	for i in range(dice_data.size()):
@@ -25,17 +27,14 @@ func setup(dice_data: Array[VulcanDieData]) -> void:
 		dice_nodes.append(die_node)
 
 
-func roll_all(rng: RandomNumberGenerator) -> Array[DieFace]:
-	var faces: Array[DieFace] = []
-
-	for die_node in dice_nodes:
-		var face := die_node.roll(rng)
-		faces.append(face)
-
-	return faces
+func display_roll(faces: Array[DieFace]) -> void:
+	## Display rolled faces with animation. Called when VulcanManager emits roll_complete.
+	for i in range(mini(faces.size(), dice_nodes.size())):
+		dice_nodes[i].show_face_with_animation(faces[i])
 
 
 func show_faces(faces: Array[DieFace]) -> void:
+	## Display faces without animation (for restoring state)
 	for i in range(mini(faces.size(), dice_nodes.size())):
 		dice_nodes[i].show_face(faces[i])
 

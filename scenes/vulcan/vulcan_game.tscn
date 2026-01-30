@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/vulcan/vulcan_game.gd" id="1_script"]
+[ext_resource type="Theme" path="res://assets/themes/zelda_16bit.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://scenes/vulcan/vulcan_hud.tscn" id="3_vulcan_hud"]
+[ext_resource type="PackedScene" path="res://scenes/vulcan/vulcan_tray_3d.tscn" id="4_vulcan_tray_3d"]
+[ext_resource type="PackedScene" path="res://scenes/vulcan/vulcan_shop.tscn" id="5_vulcan_shop"]
+[ext_resource type="PackedScene" path="res://scenes/vulcan/vulcan_options.tscn" id="6_vulcan_options"]
+
+[node name="VulcanGame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.12, 0.1, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VulcanTray" parent="CenterContainer" instance=ExtResource("4_vulcan_tray_3d")]
+layout_mode = 2
+
+[node name="VulcanHUD" parent="." instance=ExtResource("3_vulcan_hud")]
+layout_mode = 1
+
+[node name="VulcanShop" parent="." instance=ExtResource("5_vulcan_shop")]
+
+[node name="VulcanOptions" parent="." instance=ExtResource("6_vulcan_options")]

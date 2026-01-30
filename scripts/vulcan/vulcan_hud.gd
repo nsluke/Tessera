@@ -3,9 +3,9 @@ extends Control
 ## HUD for Vulcan mode showing resources, target, and actions
 
 signal roll_pressed
-signal score_pressed
 signal shop_pressed
 signal retry_pressed
+signal options_pressed
 signal menu_pressed
 
 @onready var pentacles_label: Label = $TopBar/PentaclesLabel
@@ -18,10 +18,8 @@ signal menu_pressed
 @onready var round_label: Label = $InfoBar/RoundLabel
 
 @onready var roll_button: Button = $ActionBar/RollButton
-@onready var score_button: Button = $ActionBar/ScoreButton
 @onready var shop_button: Button = $ActionBar/ShopButton
 @onready var options_button: Button = $ActionBar/OptionsButton
-
 
 @onready var game_over_overlay: ColorRect = $GameOverOverlay
 @onready var game_over_title: Label = $GameOverOverlay/GameOverPanel/VBox/TitleLabel
@@ -40,9 +38,9 @@ var _prev_coins: int = 0
 
 func _ready() -> void:
 	roll_button.pressed.connect(_on_roll_pressed)
-	score_button.pressed.connect(_on_score_pressed)
 	shop_button.pressed.connect(_on_shop_pressed)
 	retry_button.pressed.connect(_on_retry_pressed)
+	options_button.pressed.connect(_on_options_pressed)
 	menu_button.pressed.connect(_on_menu_pressed)
 
 
@@ -74,7 +72,7 @@ func update_resources() -> void:
 	pentacles_label.text = "⭐ %d" % resource_pool.pentacles
 	diamonds_label.text = "💎 %d" % resource_pool.diamonds
 	leaves_label.text = "🍃 %d" % resource_pool.leaves
-	coins_label.text = "🪙 %d" % resource_pool.coins
+	coins_label.text = "💵 %d" % resource_pool.coins
 
 	# Store for next comparison
 	_prev_pentacles = resource_pool.pentacles
@@ -116,10 +114,6 @@ func set_roll_enabled(enabled: bool) -> void:
 	roll_button.disabled = not enabled
 
 
-func set_score_enabled(enabled: bool) -> void:
-	score_button.disabled = not enabled
-
-
 func show_result(pentacles_gained: int, total_pentacles: int, target: int) -> void:
 	var result_text := "+%d ⭐ (%d/%d)" % [pentacles_gained, total_pentacles, target]
 	# Could show a popup or animate the pentacles counter
@@ -136,16 +130,11 @@ func show_game_over(won: bool, final_pentacles: int, target: int) -> void:
 
 	game_over_overlay.visible = true
 	roll_button.disabled = true
-	score_button.disabled = true
 	shop_button.disabled = true
 
 
 func _on_roll_pressed() -> void:
 	roll_pressed.emit()
-
-
-func _on_score_pressed() -> void:
-	score_pressed.emit()
 
 
 func _on_shop_pressed() -> void:
@@ -154,6 +143,10 @@ func _on_shop_pressed() -> void:
 
 func _on_retry_pressed() -> void:
 	retry_pressed.emit()
+
+
+func _on_options_pressed() -> void:
+	options_pressed.emit()
 
 
 func _on_menu_pressed() -> void:

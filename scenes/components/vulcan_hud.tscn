@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://cfuybf811ovja"]
+[gd_scene load_steps=2 format=3 uid="uid://dh8nmir06s83l"]
 
-[ext_resource type="Script" uid="uid://cx6si4bm3f8yv" path="res://scripts/components/vulcan_hud.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/components/vulcan_hud.gd" id="1_script"]
 
 [node name="VulcanHUD" type="Control"]
 layout_mode = 3
@@ -23,22 +23,22 @@ alignment = 1
 [node name="PentaclesLabel" type="Label" parent="TopBar"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "⭐ 0"
+text = "Stars ⭐ 0"
 
 [node name="DiamondsLabel" type="Label" parent="TopBar"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "💎 0"
+text = "Diamonds 💎 0"
 
 [node name="LeavesLabel" type="Label" parent="TopBar"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "🍃 0"
+text = "Leaves 🍃 0"
 
 [node name="CoinsLabel" type="Label" parent="TopBar"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "🪙 0"
+text = "Coins 🪙 0"
 
 [node name="InfoBar" type="HBoxContainer" parent="."]
 layout_mode = 1
@@ -58,7 +58,7 @@ text = "Round 1-1"
 [node name="TargetLabel" type="Label" parent="InfoBar"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "Target: 5 ⭐"
+text = "Score At least: 5 ⭐"
 
 [node name="HandsLabel" type="Label" parent="InfoBar"]
 layout_mode = 2
@@ -83,12 +83,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Roll"
 
-[node name="ScoreButton" type="Button" parent="ActionBar"]
-custom_minimum_size = Vector2(120, 50)
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "Score"
-
 [node name="ShopButton" type="Button" parent="ActionBar"]
 custom_minimum_size = Vector2(120, 50)
 layout_mode = 2
@@ -99,7 +93,8 @@ text = "Shop"
 custom_minimum_size = Vector2(120, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "Menu"
+text = "Options
+"
 
 [node name="GameOverOverlay" type="ColorRect" parent="."]
 visible = false

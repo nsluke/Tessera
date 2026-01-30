@@ -41,7 +41,7 @@ func get_resource_icon() -> String:
 		BagData.ResourceType.LEAVES:
 			return "🍃"
 		BagData.ResourceType.COINS:
-			return "🪙"
+			return "💵"
 		_:
 			return "?"
 

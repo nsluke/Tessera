@@ -137,7 +137,7 @@ These are explicitly NOT specified upfront, per Constitution Principle I:
 2. Upgrade costs for each resource type
 3. Target scaling curve (5 → 8 → 12 → ?)
 4. New die purchase cost
-5. 6 hands per subround - right number?
+5. 6 hands per leg - right number?
 
 ## Next Steps
 

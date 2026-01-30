@@ -1,7 +1,9 @@
-class_name VulcanManager
 extends Node
-## Manages Vulcan game mode: dice rolling, resource collection, upgrades
+## Singleton managing Vulcan game mode: dice rolling, resource collection, upgrades
+## This is the single source of truth for all Vulcan game state.
+## Access via the autoload: VulcanManager.roll_dice(), VulcanManager.get_tray(), etc.
 
+# State change signals - UI should react to these
 signal state_changed(new_state: GameState)
 signal resources_changed(pool: ResourcePool)
 signal hands_changed(remaining: int, total: int)
@@ -10,15 +12,19 @@ signal target_changed(target: int)
 signal roll_complete(faces: Array[DieFace])
 signal tray_changed(tray_dice: Array[VulcanDieData])
 signal game_over(won: bool)
+signal run_started()
+signal run_ended()
 
-enum GameState { IDLE, ROLLING, SCORED, SHOP, GAME_OVER }
+enum GameState { INACTIVE, IDLE, ROLLING, SCORED, SHOP, GAME_OVER }
 
 const HANDS_PER_SUBROUND: int = 6
 const TOTAL_ROUNDS: int = 7
 const SUBROUNDS_PER_ROUND: int = 4
 const TRAY_SIZE: int = 3
 
-var current_state: GameState = GameState.IDLE
+# Run state
+var is_run_active: bool = false
+var current_state: GameState = GameState.INACTIVE
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var seed_value: int = 0
 
@@ -47,7 +53,8 @@ func _ready() -> void:
 	pass
 
 
-func initialize(bag_data: BagData, seed: int = 0) -> void:
+func start_run(bag_data: BagData, seed: int = 0) -> void:
+	## Start a new Vulcan run. Call this when player selects Vulcan bag.
 	seed_value = seed if seed != 0 else randi()
 	rng.seed = seed_value
 
@@ -57,7 +64,21 @@ func initialize(bag_data: BagData, seed: int = 0) -> void:
 	if bag_data.mode_config.has("target_increment"):
 		target_increment = bag_data.mode_config["target_increment"]
 
+	is_run_active = true
 	_setup_new_game()
+	run_started.emit()
+
+
+func end_run() -> void:
+	## End the current run. Call when returning to menu.
+	is_run_active = false
+	_change_state(GameState.INACTIVE)
+	run_ended.emit()
+
+
+func initialize(bag_data: BagData, seed: int = 0) -> void:
+	## Deprecated: Use start_run() instead
+	start_run(bag_data, seed)
 
 
 func _setup_new_game() -> void:
@@ -120,7 +141,7 @@ func _return_tray_to_graveyard() -> void:
 
 
 func roll_dice() -> Array[DieFace]:
-	if current_state == GameState.GAME_OVER:
+	if not can_roll():
 		return []
 
 	_change_state(GameState.ROLLING)
@@ -131,13 +152,12 @@ func roll_dice() -> Array[DieFace]:
 		current_faces.append(face)
 
 	roll_complete.emit(current_faces)
+	
 	return current_faces
 
 
 func score_roll() -> void:
-	if current_state == GameState.GAME_OVER:
-		return
-	if current_faces.is_empty():
+	if not can_score():
 		return
 
 	# Collect resources from current faces
@@ -153,14 +173,13 @@ func score_roll() -> void:
 	hands_remaining -= 1
 	hands_changed.emit(hands_remaining, HANDS_PER_SUBROUND)
 
-	_change_state(GameState.SCORED)
-
-	# Check end conditions
+	# Check end conditions (may change state to GAME_OVER or advance subround)
 	_check_subround_end()
 
-	# If game continues, draw new dice for next roll
+	# If game continues, draw new dice and return to IDLE for next roll
 	if current_state != GameState.GAME_OVER and hands_remaining > 0:
 		_draw_to_tray()
+		_change_state(GameState.IDLE)
 
 
 func _check_subround_end() -> void:
@@ -278,11 +297,13 @@ func get_target() -> int:
 
 
 func can_roll() -> bool:
-	return current_state != GameState.GAME_OVER and current_state != GameState.ROLLING
+	# Can only roll when in IDLE state (not inactive, rolling, or game over)
+	return current_state == GameState.IDLE
 
 
 func can_score() -> bool:
-	return current_state == GameState.ROLLING or (current_state == GameState.SCORED and hands_remaining > 0)
+	# Can only score after rolling
+	return current_state == GameState.ROLLING
 
 
 func is_game_over() -> bool:

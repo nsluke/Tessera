@@ -1,0 +1,54 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vulcan/vulcan_options.gd" id="1_pwngi"]
+
+[node name="VulcanOptions" type="CanvasLayer"]
+script = ExtResource("1_pwngi")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Options"
+horizontal_alignment = 1
+
+[node name="ScoreSpeedButton" type="Button" parent="Panel/VBox"]
+layout_mode = 2
+text = "Score Speed: 1x"
+
+[node name="NewRunButton" type="Button" parent="Panel/VBox"]
+layout_mode = 2
+text = "New Run"
+
+[node name="MainMenuButton" type="Button" parent="Panel/VBox"]
+layout_mode = 2
+text = "Main Menu"
+
+[node name="CloseButton" type="Button" parent="Panel/VBox"]
+layout_mode = 2
+text = "Close"
